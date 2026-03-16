@@ -1,0 +1,12 @@
+# robots.txt for TTSET GLOBAL STORE
+# This file tells search engine crawlers which pages they can and cannot access.
+
+User-agent: *
+Allow: /
+
+# Disallow admin pages (not meant for public search results)
+Disallow: /dashboard.html
+Disallow: /admin/           # If you have an admin folder in the future
+
+# Optional: specify the location of your sitemap
+# Sitemap: ttps://www.ttsetglobal.com/contact.html

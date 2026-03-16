@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Dashboard – TTSET GLOBAL</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --brand-green: #009B77;
+            --brand-orange: #FF7A00;
+            --dark-bg: #1e2a3a;
+            --light-bg: #f8f9fa;
+            --success-light: #d4edda;
+            --success-border: #c3e6cb;
+            --warning-light: #fff3cd;
+            --warning-border: #ffeeba;
+        }
+        
+        body {
+            background: #f0f2f5;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        /* Sidebar styling */
+        .sidebar {
+            background: white;
+            min-height: 100vh;
+            color: #333;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.03);
+            border-right: 1px solid #e9ecef;
+        }
+        
+        .sidebar .nav-link {
+            color: #495057;
+            font-weight: 500;
+            padding: 0.8rem 1.5rem;
+            transition: 0.2s;
+            border-left: 4px solid transparent;
+        }
+        
+        .sidebar .nav-link:hover {
+            background: #f8f9fa;
+            color: var(--brand-green);
+        }
+        
+        .sidebar .nav-link.active {
+            background: #f8f9fa;
+            color: var(--brand-green);
+            border-left: 4px solid var(--brand-green);
+            font-weight: 600;
+        }
+        
+        .sidebar .nav-link i {
+            margin-right: 10px;
+            color: var(--brand-green);
+        }
+        
+        .sidebar .nav-link.logout-btn {
+            color: #dc3545;
+            margin-top: 20px;
+        }
+        
+        .sidebar .nav-link.logout-btn i {
+            color: #dc3545;
+        }
+        
+        .sidebar .nav-link.logout-btn:hover {
+            background: #f8d7da;
+        }
+        
+        /* Card styling */
+        .card-dash {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            transition: 0.2s;
+            background: white;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+        
+        .card-dash:hover {
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+        }
+        
+        .stat-icon {
+            font-size: 2.2rem;
+            opacity: 0.8;
+        }
+        
+        .badge-success {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 0.4rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+        }
+        
+        .badge-warning {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 0.4rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+        }
+        
+        .badge-info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            padding: 0.4rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+        }
+        
+        .badge-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 0.4rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+        }
+        
+        .section-header {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .section-header h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 0;
+            color: #212529;
+        }
+        
+        .section-header .badge {
+            font-size: 0.8rem;
+            padding: 0.4rem 0.8rem;
+        }
+        
+        .logout-btn {
+            cursor: pointer;
+        }
+        
+        .chat-message {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 0.8rem;
+            margin-bottom: 0.5rem;
+            border-left: 3px solid var(--brand-green);
+        }
+        
+        .chat-message small {
+            color: #6c757d;
+        }
+        
+        .chat-message .user {
+            font-weight: 600;
+            color: var(--brand-green);
+        }
+        
+        .chat-message .bot {
+            font-weight: 600;
+            color: var(--brand-orange);
+        }
+        
+        .low-stock {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 0.5rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .notification-badge {
+            position: relative;
+            top: -10px;
+            right: 5px;
+            font-size: 0.7rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar - expanded navigation -->
+            <div class="col-md-3 col-lg-2 px-0 sidebar">
+                <div class="p-4 fs-4 fw-bold text-center" style="color: var(--brand-green); border-bottom: 1px solid #e9ecef;">
+                    TTSET<span style="color: var(--brand-orange);"> MARKETING</span>
+                </div>
+                <nav class="nav flex-column mt-3">
+                    <a class="nav-link active" href="#" id="nav-overview"><i class="bi bi-speedometer2"></i> Overview</a>
+                    <a class="nav-link" href="#" id="nav-products"><i class="bi bi-box-seam"></i> Products</a>
+                    <a class="nav-link" href="#" id="nav-sales"><i class="bi bi-graph-up"></i> Sales</a>
+                    <a class="nav-link" href="#" id="nav-customers"><i class="bi bi-people"></i> Customers</a>
+                    <a class="nav-link" href="#" id="nav-orders"><i class="bi bi-cart"></i> Orders</a>
+                    <a class="nav-link" href="#" id="nav-leads"><i class="bi bi-person-lines-fill"></i> Leads</a>
+                    <a class="nav-link" href="#" id="nav-chatbot"><i class="bi bi-chat-dots"></i> Chatbot</a>
+                    <a class="nav-link" href="#" id="nav-seo"><i class="bi bi-search"></i> SEO</a>
+                    <a class="nav-link" href="#" id="nav-settings"><i class="bi bi-gear"></i> Settings</a>
+                    <a class="nav-link" href="store.html"><i class="bi bi-shop"></i> Visit Store</a>
+                    <a class="nav-link logout-btn" href="#"><i class="bi bi-box-arrow-right"></i> Logout</a>
+                </nav>
+            </div>
+
+            <!-- Main content -->
+            <div class="col-md-9 col-lg-10 p-4" id="main-content">
+                <!-- Content will be dynamically loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals for editing, adding, etc. -->
+    <div class="modal fade" id="editProductModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Product</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editProductForm">
+                        <input type="hidden" id="editProductId">
+                        <div class="mb-3">
+                            <label>Product Name</label>
+                            <input type="text" class="form-control" id="editProductName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label>Category</label>
+                            <input type="text" class="form-control" id="editProductCategory" required>
+                        </div>
+                        <div class="mb-3">
+                            <label>Price (XAF)</label>
+                            <input type="number" class="form-control" id="editProductPrice" required>
+                        </div>
+                        <div class="mb-3">
+                            <label>Stock Quantity</label>
+                            <input type="number" class="form-control" id="editProductStock" required>
+                        </div>
+                        <div class="mb-3">
+                            <label>Image URL</label>
+                            <input type="url" class="form-control" id="editProductImage">
+                        </div>
+                        <div class="mb-3">
+                            <label>Description</label>
+                            <textarea class="form-control" id="editProductDesc" rows="2"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn" style="background-color: var(--brand-green); color: white;" id="saveProductEdit">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="editOrderModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Order</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editOrderForm">
+                        <input type="hidden" id="editOrderId">
+                        <div class="mb-3">
+                            <label>Customer</label>
+                            <input type="text" class="form-control" id="editCustomer" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label>Total (XAF)</label>
+                            <input type="number" class="form-control" id="editTotal" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label>Status</label>
+                            <select class="form-select" id="editStatus">
+                                <option>Pending</option>
+                                <option>Processing</option>
+                                <option>Delivered</option>
+                                <option>Cancelled</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn" style="background-color: var(--brand-green); color: white;" id="saveOrderEdit">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal fade" id="settingsModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Store Settings</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="settingsForm">
+                        <div class="mb-3">
+                            <label>Store Name</label>
+                            <input type="text" class="form-control" id="storeName" value="TTSET GLOBAL LTD">
+                        </div>
+                        <div class="mb-3">
+                            <label>Contact Email</label>
+                            <input type="email" class="form-control" id="storeEmail" value="sharonmankaa@gmail.com">
+                        </div>
+                        <div class="mb-3">
+                            <label>Currency</label>
+                            <select class="form-select" id="storeCurrency">
+                                <option value="XAF" selected>XAF (CFA Franc)</option>
+                                <option value="USD">USD</option>
+                                <option value="EUR">EUR</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label>Payment Methods</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="payMtn" checked>
+                                <label class="form-check-label">MTN Mobile Money</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="payOrange" checked>
+                                <label class="form-check-label">Orange Money</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="payCod" checked>
+                                <label class="form-check-label">Cash on Delivery</label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn" style="background-color: var(--brand-green); color: white;" id="saveSettings">Save Settings</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script>
+        // ========== DATA LAYER ==========
+        const VISITOR_KEY = 'ttset_visitors';
+        const CHAT_KEY = 'ttset_chat_interactions';
+        const LEAD_KEY = 'ttset_leads';
+        const ORDER_KEY = 'ttset_orders';
+        const PRODUCT_KEY = 'ttset_products';
+        const SETTINGS_KEY = 'ttset_settings';
+
+        // Default products (extended with stock)
+        const FALLBACK_PRODUCTS = [
+            { id: "lap-001", name: "HP 15s Core i5 (8GB/512GB SSD)", category: "Laptops", price_xaf: 385000, stock: 8, image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=200", short_desc: "Slim HP 15s, fast SSD." },
+            { id: "lap-002", name: "Lenovo IdeaPad 3 Ryzen 5", category: "Laptops", price_xaf: 420000, stock: 5, image: "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=200", short_desc: "Ryzen power for work & study." },
+            { id: "acc-101", name: "Logitech Wireless Mouse M185", category: "Accessories", price_xaf: 9500, stock: 20, image: "https://images.unsplash.com/photo-1587825140400-5c0b3a7f1a0a?w=200", short_desc: "Reliable 2.4GHz wireless." },
+            { id: "acc-102", name: "HP USB Keyboard", category: "Accessories", price_xaf: 8500, stock: 15, image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=200", short_desc: "Full-size wired keyboard." },
+            { id: "acc-103", name: "32GB Flash Drive", category: "Accessories", price_xaf: 6000, stock: 30, image: "https://images.unsplash.com/photo-1587314168485-3236d6710814?w=200", short_desc: "USB 3.0" },
+            { id: "net-201", name: "TP-Link Router AC1200", category: "Networking", price_xaf: 32000, stock: 7, image: "https://images.unsplash.com/photo-1580910051074-d67b55d43c34?w=200", short_desc: "Dual-band Wi-Fi" },
+            { id: "prt-301", name: "HP DeskJet 2710", category: "Printers", price_xaf: 48000, stock: 3, image: "https://images.unsplash.com/photo-1586861635167-8b942721aeb0?w=200", short_desc: "All-in-one printer" },
+            { id: "off-401", name: "A4 Paper (500 sheets)", category: "Office", price_xaf: 4500, stock: 50, image: "https://images.unsplash.com/photo-1588392382834-a891154bca4d?w=200", short_desc: "80gsm" }
+        ];
+
+        // Default settings
+        const DEFAULT_SETTINGS = {
+            storeName: "TTSET GLOBAL LTD",
+            storeEmail: "sharonmankaa@gmail.com",
+            currency: "XAF",
+            paymentMethods: {
+                mtn: true,
+                orange: true,
+                cod: true
+            }
+        };
+
+        // Load products
+        function loadProducts() {
+            const stored = localStorage.getItem(PRODUCT_KEY);
+            if (stored) return JSON.parse(stored);
+            localStorage.setItem(PRODUCT_KEY, JSON.stringify(FALLBACK_PRODUCTS));
+            return FALLBACK_PRODUCTS;
+        }
+
+        function saveProducts(products) {
+            localStorage.setItem(PRODUCT_KEY, JSON.stringify(products));
+        }
+
+        // Load orders
+        function loadOrders() {
+            return JSON.parse(localStorage.getItem(ORDER_KEY)) || [];
+        }
+
+        function saveOrders(orders) {
+            localStorage.setItem(ORDER_KEY, JSON.stringify(orders));
+        }
+
+        // Load leads
+        function getLeads() {
+            return JSON.parse(localStorage.getItem(LEAD_KEY)) || [];
+        }
+
+        function saveLeads(leads) {
+            localStorage.setItem(LEAD_KEY, JSON.stringify(leads));
+        }
+
+        // Load settings
+        function loadSettings() {
+            const stored = localStorage.getItem(SETTINGS_KEY);
+            if (stored) return JSON.parse(stored);
+            localStorage.setItem(SETTINGS_KEY, JSON.stringify(DEFAULT_SETTINGS));
+            return DEFAULT_SETTINGS;
+        }
+
+        function saveSettings(settings) {
+            localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+        }
+
+        // Get visitors
+        function getVisitors() {
+            return parseInt(localStorage.getItem(VISITOR_KEY)) || 0;
+        }
+
+        // Get chatbot interactions
+        function getChatbotInteractions() {
+            const chats = JSON.parse(localStorage.getItem(CHAT_KEY)) || [];
+            return {
+                total: chats.length,
+                recent: chats.slice(-5)
+            };
+        }
+
+        // Format number
+        function formatNumber(x) {
+            return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+
+        // ========== HELPER FUNCTIONS ==========
+        function getDailySales(orders) {
+            const today = new Date().toISOString().split('T')[0];
+            return orders.filter(o => o.date.split('T')[0] === today).length;
+        }
+
+        function getRevenueToday(orders) {
+            const today = new Date().toISOString().split('T')[0];
+            return orders.filter(o => o.date.split('T')[0] === today).reduce((sum, o) => sum + o.total, 0);
+        }
+
+        function getMonthlyRevenue(orders) {
+            const currentMonth = new Date().getMonth();
+            const currentYear = new Date().getFullYear();
+            return orders.filter(o => {
+                const d = new Date(o.date);
+                return d.getMonth() === currentMonth && d.getFullYear() === currentYear;
+            }).reduce((sum, o) => sum + o.total, 0);
+        }
+
+        function getTopProducts(orders) {
+            const productCount = {};
+            orders.forEach(order => {
+                if (order.items) {
+                    order.items.forEach(item => {
+                        const name = item.name || item.product;
+                        productCount[name] = (productCount[name] || 0) + (item.quantity || 1);
+                    });
+                }
+            });
+            return Object.entries(productCount).map(([name, count]) => ({ name, count })).sort((a,b) => b.count - a.count).slice(0, 5);
+        }
+
+        function getCustomers() {
+            const orders = loadOrders();
+            const leads = getLeads();
+            const customerMap = new Map();
+            orders.forEach(order => {
+                const key = order.phone || order.customer;
+                if (!customerMap.has(key)) {
+                    customerMap.set(key, {
+                        name: order.customer || order.name,
+                        phone: order.phone,
+                        email: order.email || '',
+                        orders: [],
+                        totalSpent: 0
+                    });
+                }
+                const cust = customerMap.get(key);
+                cust.orders.push(order.id);
+                cust.totalSpent += order.total;
+            });
+            leads.forEach(lead => {
+                const key = lead.phone;
+                if (!customerMap.has(key) && lead.phone) {
+                    customerMap.set(key, {
+                        name: lead.name,
+                        phone: lead.phone,
+                        email: lead.email || '',
+                        orders: [],
+                        totalSpent: 0
+                    });
+                }
+            });
+            return Array.from(customerMap.values());
+        }
+
+        // ========== RENDER FUNCTIONS ==========
+        function renderOverview() {
+            const visitors = getVisitors();
+            const orders = loadOrders();
+            const products = loadProducts();
+            const leads = getLeads();
+            const dailyOrders = getDailySales(orders);
+            const revenueToday = getRevenueToday(orders);
+            const monthlyRevenue = getMonthlyRevenue(orders);
+            const topProducts = getTopProducts(orders);
+            const settings = loadSettings();
+
+            const content = `
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="m-0">Dashboard Overview</h2>
+                    <span class="text-muted">${new Date().toLocaleDateString()}</span>
+                </div>
+
+                <!-- Notification area (live) -->
+                <div id="liveNotifications" class="mb-3"></div>
+
+                <!-- Stats Cards -->
+                <div class="row g-4 mb-4">
+                    <div class="col-md-3">
+                        <div class="card-dash p-3">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <span class="text-muted small">Total Orders</span>
+                                    <h3>${orders.length}</h3>
+                                </div>
+                                <i class="bi bi-cart-check fs-1" style="color: var(--brand-green);"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card-dash p-3">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <span class="text-muted small">Revenue (Month)</span>
+                                    <h3>${formatNumber(monthlyRevenue)} XAF</h3>
+                                </div>
+                                <i class="bi bi-cash-stack fs-1" style="color: var(--brand-orange);"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card-dash p-3">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <span class="text-muted small">Customers</span>
+                                    <h3>${getCustomers().length}</h3>
+                                </div>
+                                <i class="bi bi-people fs-1" style="color: #17a2b8;"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card-dash p-3">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <span class="text-muted small">Products</span>
+                                    <h3>${products.length}</h3>
+                                </div>
+                                <i class="bi bi-box fs-1" style="color: #ffc107;"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="row g-4 mb-4">
+                    <div class="col-md-6">
+                        <div class="card-dash p-3">
+                            <h5>Daily Sales (Last 7 Days)</h5>
+                            <canvas id="dailySalesChart" style="height:250px;"></canvas>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card-dash p-3">
+                            <h5>Monthly Revenue</h5>
+                            <canvas id="monthlyRevenueChart" style="height:250px;"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top Products & Low Stock -->
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="card-dash p-3">
+                            <h5>Top Selling Products</h5>
+                            <table class="table table-sm">
+                                <thead><tr><th>Product</th><th>Sold</th></tr></thead>
+                                <tbody>
+                                    ${topProducts.map(p => `<tr><td>${p.name}</td><td>${p.count}</td></tr>`).join('')}
+                                    ${topProducts.length===0?'<tr><td colspan="2" class="text-muted">No sales yet</td></tr>':''}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card-dash p-3">
+                            <h5>Low Stock Alert (<5)</h5>
+                            ${products.filter(p => p.stock < 5).map(p => `
+                                <div class="low-stock">
+                                    <strong>${p.name}</strong> – only ${p.stock} left
+                                </div>
+                            `).join('')}
+                            ${products.filter(p => p.stock < 5).length === 0 ? '<p class="text-muted">All products well stocked.</p>' : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('main-content').innerHTML = content;
+
+            // Draw charts
+            drawDailySalesChart(orders);
+            drawMonthlyRevenueChart(orders);
+            checkNotifications(orders, products);
+        }
+
+        function drawDailySalesChart(orders) {
+            const ctx = document.getElementById('dailySalesChart')?.getContext('2d');
+            if (!ctx) return;
+            const last7Days = [...Array(7)].map((_, i) => {
+                const d = new Date();
+                d.setDate(d.getDate() - i);
+                return d.toISOString().split('T')[0];
+            }).reverse();
+            const sales = last7Days.map(date => 
+                orders.filter(o => o.date.split('T')[0] === date).reduce((sum, o) => sum + o.total, 0)
+            );
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: last7Days.map(d => new Date(d).toLocaleDateString('en', { weekday: 'short' })),
+                    datasets: [{
+                        label: 'Sales (XAF)',
+                        data: sales,
+                        borderColor: '#009B77',
+                        backgroundColor: 'rgba(0,155,119,0.1)',
+                        tension: 0.2
+                    }]
+                },
+                options: { responsive: true, plugins: { legend: { display: false } } }
+            });
+        }
+
+        function drawMonthlyRevenueChart(orders) {
+            const ctx = document.getElementById('monthlyRevenueChart')?.getContext('2d');
+            if (!ctx) return;
+            const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+            const monthly = new Array(12).fill(0);
+            orders.forEach(o => {
+                const d = new Date(o.date);
+                monthly[d.getMonth()] += o.total;
+            });
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: months,
+                    datasets: [{
+                        label: 'Revenue',
+                        data: monthly,
+                        backgroundColor: 'rgba(255,122,0,0.2)',
+                        borderColor: '#FF7A00',
+                        borderWidth: 1
+                    }]
+                },
+                options: { responsive: true, plugins: { legend: { display: false } } }
+            });
+        }
+
+        function checkNotifications(orders, products) {
+            const lowStock = products.filter(p => p.stock < 5);
+            const newOrders = orders.filter(o => o.status === 'Pending').length;
+            let html = '';
+            if (newOrders > 0) html += `<div class="alert alert-warning">🔔 ${newOrders} new order(s) pending.</div>`;
+            if (lowStock.length > 0) html += `<div class="alert alert-danger">⚠️ ${lowStock.length} product(s) low stock.</div>`;
+            document.getElementById('liveNotifications').innerHTML = html;
+        }
+
+        function renderProducts() {
+            const products = loadProducts();
+            const content = `
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="m-0">Product Management</h2>
+                    <button class="btn btn-sm btn-success" onclick="addProduct()"><i class="bi bi-plus"></i> Add Product</button>
+                </div>
+                <div class="card-dash p-3">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr><th>ID</th><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr>
+                            </thead>
+                            <tbody>
+                                ${products.map(p => `
+                                    <tr>
+                                        <td>${p.id}</td>
+                                        <td><img src="${p.image}" style="width:40px;height:40px;object-fit:cover;border-radius:8px;"></td>
+                                        <td>${p.name}</td>
+                                        <td>${p.category}</td>
+                                        <td>${formatNumber(p.price_xaf)} XAF</td>
+                                        <td>${p.stock}</td>
+                                        <td>${p.stock < 5 ? '<span class="badge bg-danger">Low</span>' : '<span class="badge bg-success">OK</span>'}</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary" onclick="editProduct('${p.id}')"><i class="bi bi-pencil"></i></button>
+                                            <button class="btn btn-sm btn-outline-danger" onclick="deleteProduct('${p.id}')"><i class="bi bi-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+            document.getElementById('main-content').innerHTML = content;
+        }
+
+        window.editProduct = function(id) {
+            const products = loadProducts();
+            const p = products.find(p => p.id === id);
+            if (!p) return;
+            document.getElementById('editProductId').value = p.id;
+            document.getElementById('editProductName').value = p.name;
+            document.getElementById('editProductCategory').value = p.category;
+            document.getElementById('editProductPrice').value = p.price_xaf;
+            document.getElementById('editProductStock').value = p.stock;
+            document.getElementById('editProductImage').value = p.image;
+            document.getElementById('editProductDesc').value = p.short_desc || '';
+            new bootstrap.Modal(document.getElementById('editProductModal')).show();
+        };
+
+        document.getElementById('saveProductEdit').addEventListener('click', function() {
+            const id = document.getElementById('editProductId').value;
+            const products = loadProducts();
+            const index = products.findIndex(p => p.id === id);
+            if (index !== -1) {
+                products[index].name = document.getElementById('editProductName').value;
+                products[index].category = document.getElementById('editProductCategory').value;
+                products[index].price_xaf = parseInt(document.getElementById('editProductPrice').value);
+                products[index].stock = parseInt(document.getElementById('editProductStock').value);
+                products[index].image = document.getElementById('editProductImage').value;
+                products[index].short_desc = document.getElementById('editProductDesc').value;
+                saveProducts(products);
+                bootstrap.Modal.getInstance(document.getElementById('editProductModal')).hide();
+                renderProducts();
+            }
+        });
+
+        window.deleteProduct = function(id) {
+            if (!confirm('Delete this product?')) return;
+            let products = loadProducts();
+            products = products.filter(p => p.id !== id);
+            saveProducts(products);
+            renderProducts();
+        };
+
+        window.addProduct = function() {
+            // Simple prompt for new product (you can extend with a modal)
+            const newId = 'prod-' + Date.now();
+            const name = prompt('Product name:');
+            if (!name) return;
+            const cat = prompt('Category:');
+            const price = parseInt(prompt('Price (XAF):'));
+            const stock = parseInt(prompt('Stock:'));
+            const products = loadProducts();
+            products.push({
+                id: newId,
+                name,
+                category: cat,
+                price_xaf: price,
+                stock: stock,
+                image: 'https://via.placeholder.com/150',
+                short_desc: ''
+            });
+            saveProducts(products);
+            renderProducts();
+        };
+
+        function renderSales() {
+            const orders = loadOrders();
+            const daily = getDailySales(orders);
+            const revenueToday = getRevenueToday(orders);
+            const monthlyRevenue = getMonthlyRevenue(orders);
+            const topProducts = getTopProducts(orders);
+
+            const content = `
+                <h2 class="mb-4">Sales Analytics</h2>
+                <div class="row g-4 mb-4">
+                    <div class="col-md-4">
+                        <div class="card-dash p-3">
+                            <h6>Today's Orders</h6>
+                            <h3>${daily}</h3>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card-dash p-3">
+                            <h6>Today's Revenue</h6>
+                            <h3>${formatNumber(revenueToday)} XAF</h3>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card-dash p-3">
+                            <h6>Monthly Revenue</h6>
+                            <h3>${formatNumber(monthlyRevenue)} XAF</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-dash p-3 mb-4">
+                    <h5>Product Sales</h5>
+                    <table class="table">
+                        <thead><tr><th>Product</th><th>Units Sold</th><th>Revenue</th></tr></thead>
+                        <tbody>
+                            ${topProducts.map(p => {
+                                const product = loadProducts().find(pr => pr.name === p.name);
+                                const rev = p.count * (product ? product.price_xaf : 0);
+                                return `<tr><td>${p.name}</td><td>${p.count}</td><td>${formatNumber(rev)} XAF</td></tr>`;
+                            }).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            document.getElementById('main-content').innerHTML = content;
+        }
+
+        function renderCustomers() {
+            const customers = getCustomers();
+            const content = `
+                <h2 class="mb-4">Customer Management</h2>
+                <div class="card-dash p-3">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr><th>Name</th><th>Phone</th><th>Email</th><th>Orders</th><th>Total Spent</th></tr>
+                        </thead>
+                        <tbody>
+                            ${customers.map(c => `
+                                <tr>
+                                    <td>${c.name}</td>
+                                    <td>${c.phone}</td>
+                                    <td>${c.email}</td>
+                                    <td>${c.orders.length}</td>
+                                    <td>${formatNumber(c.totalSpent)} XAF</td>
+                                </tr>
+                            `).join('')}
+                            ${customers.length===0?'<tr><td colspan="5" class="text-muted">No customers yet.</td></tr>':''}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            document.getElementById('main-content').innerHTML = content;
+        }
+
+        function renderOrders() {
+            const orders = loadOrders();
+            const content = `
+                <h2 class="mb-4">Order Management</h2>
+                <div class="card-dash p-3">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr><th>Order ID</th><th>Customer</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th>Actions</th></tr>
+                        </thead>
+                        <tbody>
+                            ${orders.map(o => `
+                                <tr>
+                                    <td>${o.id}</td>
+                                    <td>${o.customer}</td>
+                                    <td>${new Date(o.date).toLocaleDateString()}</td>
+                                    <td>${o.items ? o.items.length : 0}</td>
+                                    <td>${formatNumber(o.total)} XAF</td>
+                                    <td><span class="badge ${o.status === 'Delivered' ? 'bg-success' : o.status === 'Pending' ? 'bg-warning' : 'bg-info'}">${o.status}</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary" onclick="editOrder('${o.id}')"><i class="bi bi-pencil"></i></button>
+                                        <button class="btn btn-sm btn-outline-danger" onclick="deleteOrder('${o.id}')"><i class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                            ${orders.length===0?'<tr><td colspan="7" class="text-muted">No orders yet.</td></tr>':''}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            document.getElementById('main-content').innerHTML = content;
+        }
+
+        window.editOrder = function(id) {
+            const orders = loadOrders();
+            const o = orders.find(o => o.id === id);
+            if (!o) return;
+            document.getElementById('editOrderId').value = o.id;
+            document.getElementById('editCustomer').value = o.customer;
+            document.getElementById('editTotal').value = o.total;
+            document.getElementById('editStatus').value = o.status || 'Pending';
+            new bootstrap.Modal(document.getElementById('editOrderModal')).show();
+        };
+
+        document.getElementById('saveOrderEdit').addEventListener('click', function() {
+            const id = document.getElementById('editOrderId').value;
+            const newStatus = document.getElementById('editStatus').value;
+            const orders = loadOrders();
+            const index = orders.findIndex(o => o.id === id);
+            if (index !== -1) {
+                orders[index].status = newStatus;
+                saveOrders(orders);
+                bootstrap.Modal.getInstance(document.getElementById('editOrderModal')).hide();
+                renderOrders();
+            }
+        });
+
+        window.deleteOrder = function(id) {
+            if (!confirm('Delete order?')) return;
+            let orders = loadOrders();
+            orders = orders.filter(o => o.id !== id);
+            saveOrders(orders);
+            renderOrders();
+        };
+
+        function renderLeads() {
+            const leads = getLeads();
+            const content = `
+                <h2 class="mb-4">Leads Management</h2>
+                <div class="card-dash p-3">
+                    <table class="table">
+                        <thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>Product</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+                        <tbody>
+                            ${leads.map(l => `
+                                <tr>
+                                    <td>${l.name}</td>
+                                    <td>${l.phone}</td>
+                                    <td>${l.email}</td>
+                                    <td>${l.product}</td>
+                                    <td>${l.date}</td>
+                                    <td>
+                                        <select onchange="updateLeadStatus(${l.id}, this.value)" class="form-select form-select-sm">
+                                            <option value="new" ${l.status==='new'?'selected':''}>New</option>
+                                            <option value="contacted" ${l.status==='contacted'?'selected':''}>Contacted</option>
+                                            <option value="converted" ${l.status==='converted'?'selected':''}>Converted</option>
+                                        </select>
+                                    </td>
+                                    <td><button class="btn btn-sm btn-outline-success" onclick="contactLead('${l.phone}')"><i class="bi bi-whatsapp"></i></button></td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            document.getElementById('main-content').innerHTML = content;
+        }
+
+        window.updateLeadStatus = function(id, status) {
+            let leads = getLeads();
+            const idx = leads.findIndex(l => l.id == id);
+            if (idx !== -1) {
+                leads[idx].status = status;
+                saveLeads(leads);
+                renderLeads();
+            }
+        };
+
+        window.contactLead = function(phone) {
+            const clean = phone.replace(/\D/g, '');
+            window.open(`https://wa.me/${clean}`, '_blank');
+        };
+
+        function renderChatbot() {
+            const chats = JSON.parse(localStorage.getItem(CHAT_KEY)) || [];
+            const total = chats.length;
+            const common = { availability:0, prices:0, delivery:0, payment:0 };
+            chats.forEach(c => {
+                const msg = (c.userMessage || '').toLowerCase();
+                if (msg.includes('available')||msg.includes('stock')) common.availability++;
+                else if (msg.includes('price')||msg.includes('cost')) common.prices++;
+                else if (msg.includes('delivery')||msg.includes('shipping')) common.delivery++;
+                else if (msg.includes('payment')||msg.includes('pay')) common.payment++;
+            });
+            const content = `
+                <h2 class="mb-4">Chatbot Analytics</h2>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="card-dash p-3">
+                            <h5>Common Questions</h5>
+                            <ul class="list-group">
+                                <li class="list-group-item d-flex justify-content-between">Availability <span class="badge bg-success">${common.availability}</span></li>
+                                <li class="list-group-item d-flex justify-content-between">Prices <span class="badge bg-success">${common.prices}</span></li>
+                                <li class="list-group-item d-flex justify-content-between">Delivery <span class="badge bg-success">${common.delivery}</span></li>
+                                <li class="list-group-item d-flex justify-content-between">Payment <span class="badge bg-success">${common.payment}</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card-dash p-3">
+                            <h5>Bot Performance</h5>
+                            <p>Total conversations: ${total}</p>
+                            <div class="progress mb-2"><div class="progress-bar bg-success" style="width:94%">94% response rate</div></div>
+                            <div class="progress"><div class="progress-bar bg-info" style="width:87%">87% satisfaction</div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-dash p-3 mt-4">
+                    <h5>Recent Conversations</h5>
+                    ${chats.slice(-5).reverse().map(c => `
+                        <div class="chat-message">
+                            <small>${c.time}</small>
+                            <div><span class="user">User:</span> ${c.userMessage}</div>
+                            <div><span class="bot">Bot:</span> ${c.botResponse}</div>
+                        </div>
+                    `).join('')}
+                    ${chats.length===0?'<p class="text-muted">No chats yet.</p>':''}
+                </div>
+            `;
+            document.getElementById('main-content').innerHTML = content;
+        }
+
+        function renderSEO() {
+            const content = `
+                <h2 class="mb-4">SEO Monitoring</h2>
+                <div class="row g-4">
+                    <div class="col-md-3">
+                        <div class="card-dash p-3">
+                            <h6>Impressions</h6>
+                            <h3>3,420</h3>
+                            <small>+12%</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card-dash p-3">
+                            <h6>Clicks</h6>
+                            <h3>420</h3>
+                            <small>+8%</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card-dash p-3">
+                            <h6>Indexed Pages</h6>
+                            <h3>4</h3>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card-dash p-3">
+                            <h6>Top Keyword</h6>
+                            <h5>"laptops Cameroon"</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-dash p-3 mt-4">
+                    <h5>Top Search Queries</h5>
+                    <table class="table">
+                        <thead><tr><th>Keyword</th><th>Clicks</th><th>Impressions</th></tr></thead>
+                        <tbody>
+                            <tr><td>laptops Cameroon</td><td>120</td><td>850</td></tr>
+                            <tr><td>office chairs Douala</td><td>85</td><td>620</td></tr>
+                            <tr><td>printers for sale</td><td>42</td><td>310</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            document.getElementById('main-content').innerHTML = content;
+        }
+
+        function renderSettings() {
+            const settings = loadSettings();
+            const content = `
+                <h2 class="mb-4">Store Settings</h2>
+                <div class="card-dash p-4">
+                    <p><strong>Store Name:</strong> ${settings.storeName}</p>
+                    <p><strong>Contact Email:</strong> ${settings.storeEmail}</p>
+                    <p><strong>Currency:</strong> ${settings.currency}</p>
+                    <p><strong>Payment Methods:</strong> 
+                        ${settings.paymentMethods.mtn ? 'MTN Mobile Money, ' : ''}
+                        ${settings.paymentMethods.orange ? 'Orange Money, ' : ''}
+                        ${settings.paymentMethods.cod ? 'Cash on Delivery' : ''}
+                    </p>
+                    <button class="btn btn-outline-primary" onclick="openSettingsModal()">Edit Settings</button>
+                </div>
+            `;
+            document.getElementById('main-content').innerHTML = content;
+        }
+
+        window.openSettingsModal = function() {
+            const s = loadSettings();
+            document.getElementById('storeName').value = s.storeName;
+            document.getElementById('storeEmail').value = s.storeEmail;
+            document.getElementById('storeCurrency').value = s.currency;
+            document.getElementById('payMtn').checked = s.paymentMethods.mtn;
+            document.getElementById('payOrange').checked = s.paymentMethods.orange;
+            document.getElementById('payCod').checked = s.paymentMethods.cod;
+            new bootstrap.Modal(document.getElementById('settingsModal')).show();
+        };
+
+        document.getElementById('saveSettings').addEventListener('click', function() {
+            const settings = {
+                storeName: document.getElementById('storeName').value,
+                storeEmail: document.getElementById('storeEmail').value,
+                currency: document.getElementById('storeCurrency').value,
+                paymentMethods: {
+                    mtn: document.getElementById('payMtn').checked,
+                    orange: document.getElementById('payOrange').checked,
+                    cod: document.getElementById('payCod').checked
+                }
+            };
+            saveSettings(settings);
+            bootstrap.Modal.getInstance(document.getElementById('settingsModal')).hide();
+            renderSettings();
+        });
+
+        // Navigation
+        document.getElementById('nav-overview').addEventListener('click', e => { e.preventDefault(); setActive('nav-overview'); renderOverview(); });
+        document.getElementById('nav-products').addEventListener('click', e => { e.preventDefault(); setActive('nav-products'); renderProducts(); });
+        document.getElementById('nav-sales').addEventListener('click', e => { e.preventDefault(); setActive('nav-sales'); renderSales(); });
+        document.getElementById('nav-customers').addEventListener('click', e => { e.preventDefault(); setActive('nav-customers'); renderCustomers(); });
+        document.getElementById('nav-orders').addEventListener('click', e => { e.preventDefault(); setActive('nav-orders'); renderOrders(); });
+        document.getElementById('nav-leads').addEventListener('click', e => { e.preventDefault(); setActive('nav-leads'); renderLeads(); });
+        document.getElementById('nav-chatbot').addEventListener('click', e => { e.preventDefault(); setActive('nav-chatbot'); renderChatbot(); });
+        document.getElementById('nav-seo').addEventListener('click', e => { e.preventDefault(); setActive('nav-seo'); renderSEO(); });
+        document.getElementById('nav-settings').addEventListener('click', e => { e.preventDefault(); setActive('nav-settings'); renderSettings(); });
+
+        function setActive(id) {
+            const ids = ['nav-overview','nav-products','nav-sales','nav-customers','nav-orders','nav-leads','nav-chatbot','nav-seo','nav-settings'];
+            ids.forEach(i => {
+                const el = document.getElementById(i);
+                if (el) el.classList.remove('active');
+            });
+            document.getElementById(id).classList.add('active');
+        }
+
+        // Initial load
+        (function() {
+            if (typeof protectPage === 'function' && !protectPage(['admin'])) return;
+            renderOverview();
+        })();
+    </script>
+</body>
+</html>

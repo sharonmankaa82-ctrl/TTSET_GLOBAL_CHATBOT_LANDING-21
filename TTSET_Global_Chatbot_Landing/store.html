@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- SEO Meta Tags -->
+  <title>TTSET GLOBAL LTD – Shop Laptops, Accessories & Office Tech in Cameroon</title>
+  <meta name="description" content="Shop the best laptops, accessories, printers, and office gear at TTSET GLOBAL LTD. Chat with our AI assistant, add to cart, and checkout via WhatsApp. Fast delivery in Cameroon.">
+  <meta name="keywords" content="laptops Cameroon, office electronics, tech accessories, printers, keyboards, networking equipment, AI chatbot, online store Cameroon, WhatsApp checkout">
+  <meta name="robots" content="index, follow">
+  <!-- Open Graph -->
+  <meta property="og:title" content="TTSET GLOBAL LTD – AI-Powered Chatbot Sales Assistant">
+  <meta property="og:description" content="Chat to order, add to cart, and checkout via WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/logo.svg">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Chart.js for Admin Dashboard (kept) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Styles -->
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>                                       
+
+  <!-- Navbar with internal links -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top">
+    <div class="container">
+      <!-- Link to homepage -->
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <img src="image/ttsetglobal-logo.png" alt="TTSET GLOBAL LTD Logo – Home" width="50" height="50">
+        <span class="fw-bold brand-text"><b>TTSET GLOBAL LTD</b></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li> <!-- new internal link -->
+          <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item">
+            <a class="btn btn-accent ms-lg-3" href="https://wa.me/237650055282" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+              <i class="bi bi-whatsapp"></i> Chat on WhatsApp
+            </a>
+          </li>
+          <!-- Logout button (unchanged) -->
+          <li class="nav-item"><a class="btn btn-outline-danger ms-lg-2 logout-btn" href="#"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section (H1 already present) -->
+  <section class="py-5 hero-section">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <h1 class="display-5 fw-bold"><b>AI‑Powered Chatbot Sales Assistant</b></h1>
+          <p class="lead text-muted"><b>Browse products, chat, add to cart, and checkout via WhatsApp. Fast, simple, and built for the Cameroon market.</b></p>
+          <div class="d-flex gap-3 flex-wrap">
+            <a href="#products" class="btn btn-primary btn-lg"><i class="bi bi-bag"></i> Browse Products</a>
+            <button class="btn btn-outline-primary btn-lg" id="openChatBtn" aria-label="Open chatbot"><i class="bi bi-robot"></i> Chat &amp; Order</button>
+          </div>
+          <div class="mt-3 small text-muted">
+            WhatsApp checkout number: <span class="fw-semibold">+237 650 05 52 82</span>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="hero-card shadow-sm p-4 rounded-4 bg-white">
+            <div class="d-flex align-items-center mb-3">
+              <i class="bi bi-cart-check display-6 me-2 text-accent" aria-hidden="true"></i>
+              <h3 class="m-0">Cart + WhatsApp Checkout</h3>
+            </div>
+            <p class="text-muted">Your cart lives across the site and the chatbot. Update quantities, view totals, and send your order to WhatsApp in one tap.</p>
+            <button class="btn btn-accent" id="openCartBtn" aria-label="Open cart"><i class="bi bi-cart"></i> Open Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section (H2) -->
+  <section id="products" class="py-5 bg-light">
+    <div class="container">
+      <div class="d-flex flex-wrap align-items-center justify-content-between mb-4 gap-3">
+        <h2 class="m-0">Products</h2>
+        <div class="d-flex gap-2 flex-wrap">
+          <select id="filterCategory" class="form-select" aria-label="Filter by category">
+            <option value="">All Categories</option>
+          </select>
+          <input id="searchInput" class="form-control" type="search" placeholder="Search products..." aria-label="Search products">
+        </div>
+      </div>
+      
+      <!-- THIS WAS MISSING - PRODUCT GRID -->
+      <div id="productGrid" class="row g-4"></div>
+      
+    </div>
+  </section>
+
+  <!-- Contact Section (H2) - NOW PROPERLY SEPARATED -->
+  <section id="contact" class="py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <h2>Contact Us</h2>
+          <p class="text-muted">Send us a message. We'll get back to you shortly.</p>
+          <form id="contactForm" action="https://formspree.io/f/your_form_id" method="POST" class="needs-validation" novalidate>
+            <div class="mb-3">
+              <label class="form-label">Name</label>
+              <input type="text" name="name" class="form-control" required>
+              <div class="invalid-feedback">Please enter your name.</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" name="email" class="form-control" required>
+              <div class="invalid-feedback">Please enter a valid email.</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Phone</label>
+              <input type="tel" name="phone" class="form-control" required>
+              <div class="invalid-feedback">Please enter your phone number.</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Message</label>
+              <textarea name="message" class="form-control" rows="4" required></textarea>
+              <div class="invalid-feedback">Please enter a message.</div>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <button class="btn btn-primary" type="submit"><i class="bi bi-send"></i> Send Message</button>
+              <span class="small text-muted">Formspree ID not set? Replace <code>your_form_id</code> in the form action.</span>
+            </div>
+          </form>
+          <div id="formStatus" class="mt-3"></div>
+        </div>
+        <div class="col-lg-6">
+          <h2>Find Us</h2>
+          <p class="text-muted">Douala, Cameroon (replace with exact branch coordinates if different).</p>
+          <div class="ratio ratio-4x3 rounded-4 overflow-hidden shadow-sm">
+            <iframe src="https://www.google.com/maps?q=4.0511,9.7679&z=14&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="TTSET GLOBAL location in Douala"></iframe>
+          </div>
+          <ul class="list-unstyled mt-3">
+            <li><i class="bi bi-telephone text-accent" aria-hidden="true"></i> +237 650 05 52 82</li>
+            <li><i class="bi bi-envelope text-accent" aria-hidden="true"></i> sharonmankaa@gmail.com</li>
+            <li><i class="bi bi-geo-alt text-accent" aria-hidden="true"></i> Douala, Cameroon</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer with internal link to homepage -->
+  <footer class="py-4 border-top">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between">
+      <p class="m-0 small">© <span id="year"></span> <a href="index.html" class="text-decoration-none text-reset">TTSET GLOBAL LTD</a>. All rights reserved.</p>
+      <div class="d-flex gap-3">
+        <a href="https://wa.me/237650055282" target="_blank" class="link-accent" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+        <a href="#" class="link-accent" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="link-accent" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/237650055282" target="_blank" class="wa-fab" aria-label="Chat on WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+  </a>
+  <!-- Cart Drawer -->
+  <div id="cartDrawer" class="cart-drawer">
+    <div class="cart-header d-flex align-items-center justify-content-between p-3 border-bottom">
+      <h5 class="m-0">Your Cart</h5>
+      <button class="btn btn-sm btn-outline-secondary" id="closeCartBtn" aria-label="Close cart"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div id="cartItems" class="p-3 flex-grow-1"></div>
+    <div class="p-3 border-top">
+      <div class="d-flex align-items-center justify-content-between">
+        <strong>Subtotal:</strong>
+        <strong id="cartSubtotal">0 XAF</strong>
+      </div>
+      <button id="checkoutBtn" class="btn btn-accent w-100 mt-3"><i class="bi bi-whatsapp"></i> Checkout on WhatsApp</button>
+    </div>
+  </div>
+  <button id="cartToggle" class="cart-toggle btn btn-accent" aria-label="Toggle cart"><i class="bi bi-cart"></i><span class="ms-2" id="cartCount">0</span></button>
+
+  <!-- Product Modal -->
+  <div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content rounded-4">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalTitle"></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-4">
+            <div class="col-md-6">
+              <!-- Ensure alt text is set dynamically in script.js -->
+              <img id="modalImage" class="img-fluid rounded-3" alt="">
+            </div>
+            <div class="col-md-6">
+              <p id="modalDesc" class="text-muted"></p>
+              <p class="mb-1"><strong>Specs:</strong></p>
+              <p id="modalSpecs" class="small"></p>
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="h5 m-0" id="modalPrice"></span>
+                <button id="modalAddBtn" class="btn btn-primary"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pre-Checkout Modal -->
+  <div class="modal fade" id="checkoutModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4">
+        <div class="modal-header">
+          <h5 class="modal-title">Delivery Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="checkoutForm" class="needs-validation" novalidate>
+            <div class="mb-3">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-control" id="custName" required>
+              <div class="invalid-feedback">Enter your name.</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Phone</label>
+              <input type="tel" class="form-control" id="custPhone" required>
+              <div class="invalid-feedback">Enter your phone.</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Delivery Address</label>
+              <input type="text" class="form-control" id="custAddress" required>
+              <div class="invalid-feedback">Enter your address.</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Notes (optional)</label>
+              <textarea class="form-control" id="custNotes" rows="2"></textarea>
+            </div>
+            <button id="checkoutSubmitBtn" class="btn btn-accent w-100 mt-3">
+              <i class="bi bi-whatsapp"></i> Proceed to WhatsApp
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chatbot Widget -->
+  <div id="chatWidget" class="chatbot shadow-lg">
+    <div class="chat-header d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center gap-2">
+        <i class="bi bi-robot h4 m-0 text-accent" aria-hidden="true"></i>
+        <strong>TTSET Assistant</strong>
+      </div>
+      <button class="btn btn-sm btn-outline-secondary" id="closeChatBtn" aria-label="Close chatbot"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div id="chatBody" class="chat-body"></div>
+    <div class="chat-quick px-3 py-2 border-top bg-light">
+      <button class="btn btn-sm btn-outline-primary me-2 quick" data-q="browse">Browse</button>
+      <button class="btn btn-sm btn-outline-primary me-2 quick" data-q="deals">Deals</button>
+      <button class="btn btn-sm btn-outline-primary me-2 quick" data-q="cart">Cart</button>
+      <button class="btn btn-sm btn-outline-primary me-2 quick" data-q="checkout">Checkout</button>
+    </div>
+    <div class="chat-input d-flex border-top">
+      <input id="chatInput" class="form-control border-0" placeholder="Greetings e.g., 'Hi, how may I help with' Ask for a product e.g., 'add 2 Wireless Mouse'" aria-label="Chat message">
+      <button id="chatSend" class="btn btn-primary rounded-0" aria-label="Send message"><i class="bi bi-send"></i></button>  
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Products Fallback (for file:// usage) – unchanged -->
+  <script>
+  window.PRODUCTS_FALLBACK = [{"id": "lap-001", "name": "HP 15s Core i5 (8GB/512GB SSD)", "category": "Laptops", "price_xaf": 385000, "image": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=60", "short_desc": "Slim HP 15s, fast SSD.", "specs": "15.6” FHD, Intel Core i5, 8GB RAM, 512GB SSD, Windows 11"}, {"id": "lap-002", "name": "Lenovo IdeaPad 3 Ryzen 5", "category": "Laptops", "price_xaf": 420000, "image": "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=800&q=60", "short_desc": "Ryzen power for work & study.", "specs": "15.6” FHD, Ryzen 5, 8GB RAM, 512GB SSD, Win 11"}, {"id": "lap-003", "name": "Dell Latitude 5400 (Refurb)", "category": "Laptops", "price_xaf": 295000, "image": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=60", "short_desc": "Business-grade reliability.", "specs": "14” FHD, Core i5, 8GB RAM, 256GB SSD, Win 10 Pro"}, {"id": "lap-004", "name": "ASUS VivoBook 14 i3 (4GB/256GB)", "category": "Laptops", "price_xaf": 255000, "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=60", "short_desc": "Compact & affordable.", "specs": "14” FHD, Core i3, 4GB RAM, 256GB SSD"}, {"id": "acc-101", "name": "Logitech Wireless Mouse M185", "category": "Accessories", "price_xaf": 9500, "image": "https://images.unsplash.com/photo-1587825140400-5c0b3a7f1a0a?auto=format&fit=crop&w=800&q=60", "short_desc": "Reliable 2.4GHz wireless.", "specs": "Optical sensor, USB nano receiver, AA battery"}, {"id": "acc-102", "name": "HP USB Keyboard", "category": "Accessories", "price_xaf": 8500, "image": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=60", "short_desc": "Full-size wired keyboard.", "specs": "USB-A, QWERTY, spill-resistant"}, {"id": "acc-103", "name": "32GB Flash Drive USB 3.0", "category": "Accessories", "price_xaf": 6000, "image": "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=800&q=60", "short_desc": "Fast file transfers.", "specs": "USB 3.0, 32GB, keyring loop"}, {"id": "acc-104", "name": "External HDD 1TB", "category": "Accessories", "price_xaf": 52000, "image": "https://images.unsplash.com/photo-1544385561-3e4d9b45f18b?auto=format&fit=crop&w=800&q=60", "short_desc": "Secure backups on the go.", "specs": "USB 3.0, 2.5”, 1TB capacity"}, {"id": "acc-105", "name": "Wireless Earbuds BT 5.1", "category": "Accessories", "price_xaf": 22000, "image": "https://images.unsplash.com/photo-1518444604488-131d3d2e1e47?auto=format&fit=crop&w=800&q=60", "short_desc": "Clear calls, long battery.", "specs": "Bluetooth 5.1, 20h playtime, mic"}, {"id": "acc-106", "name": "Laptop Cooling Pad", "category": "Accessories", "price_xaf": 12000, "image": "https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=800&q=60", "short_desc": "Keep temps low.", "specs": "Dual fans, adjustable angle"}, {"id": "net-201", "name": "TP-Link Wi-Fi Router (AC1200)", "category": "Networking", "price_xaf": 32000, "image": "https://images.unsplash.com/photo-1580910051074-d67b55d43c34?auto=format&fit=crop&w=800&q=60", "short_desc": "Dual-band fast Wi‑Fi.", "specs": "AC1200, 4 antennas, WPA3"}, {"id": "net-202", "name": "Cat6 Ethernet Cable 10m", "category": "Networking", "price_xaf": 6000, "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=60", "short_desc": "High-speed LAN cable.", "specs": "10 meters, RJ45, Cat6"}, {"id": "net-203", "name": "USB Wi-Fi Adapter", "category": "Networking", "price_xaf": 8500, "image": "https://images.unsplash.com/photo-1544198365-3c4b159c026f?auto=format&fit=crop&w=800&q=60", "short_desc": "Add Wi‑Fi to any PC.", "specs": "Dual-band, USB 3.0"}, {"id": "net-204", "name": "MiFi 4G LTE Mobile Router", "category": "Networking", "price_xaf": 35000, "image": "https://images.unsplash.com/photo-1551703599-1c29dd6a06ce?auto=format&fit=crop&w=800&q=60", "short_desc": "Portable internet on the go.", "specs": "4G LTE, up to 10 devices"}, {"id": "prt-301", "name": "HP DeskJet 2710 All-in-One", "category": "Printers", "price_xaf": 48000, "image": "https://images.unsplash.com/photo-1586861635167-8b942721aeb0?auto=format&fit=crop&w=800&q=60", "short_desc": "Print, scan, copy.", "specs": "USB/Wi‑Fi, color inkjet"}, {"id": "prt-302", "name": "Canon i-SENSYS LBP223dw", "category": "Printers", "price_xaf": 175000, "image": "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=800&q=60", "short_desc": "Fast mono laser.", "specs": "Duplex, Wi‑Fi, 33 ppm"}, {"id": "prt-303", "name": "Epson L3150 EcoTank", "category": "Printers", "price_xaf": 165000, "image": "https://images.unsplash.com/photo-1586861635167-8b942721aeb0?auto=format&fit=crop&w=800&q=60", "short_desc": "Low-cost printing.", "specs": "Ink tank, Wi‑Fi, A4"}, {"id": "off-401", "name": "A4 Paper (500 sheets)", "category": "Office", "price_xaf": 4500, "image": "https://images.unsplash.com/photo-1588392382834-a891154bca4d?auto=format&fit=crop&w=800&q=60", "short_desc": "Bright white sheets.", "specs": "80gsm, 500 sheets"}, {"id": "off-402", "name": "Stapler + Pins Set", "category": "Office", "price_xaf": 3500, "image": "https://images.unsplash.com/photo-1504805572947-34fad45aed93?auto=format&fit=crop&w=800&q=60", "short_desc": "Office essential.", "specs": "Stapler with 1000 pins"}, {"id": "off-403", "name": "Surge Protector 6-Way", "category": "Office", "price_xaf": 12000, "image": "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=800&q=60", "short_desc": "Protect electronics.", "specs": "6 sockets, 2 USB ports"}, {"id": "off-404", "name": "Office Chair Ergonomic", "category": "Office", "price_xaf": 90000, "image": "https://images.unsplash.com/photo-1598300183697-3b07c2d5e529?auto=format&fit=crop&w=800&q=60", "short_desc": "Lumbar support, comfy.", "specs": "Adjustable height, mesh back"}, {"id": "acc-107", "name": "USB-C to HDMI Adapter", "category": "Accessories", "price_xaf": 9000, "image": "https://images.unsplash.com/photo-1544198365-3c4b159c026f?auto=format&fit=crop&w=800&q=60", "short_desc": "Connect laptops to TVs.", "specs": "4K output, plug & play"}, {"id": "acc-108", "name": "Webcam 1080p", "category": "Accessories", "price_xaf": 18000, "image": "https://images.unsplash.com/photo-1587825140400-5c0b3a7f1a0a?auto=format&fit=crop&w=800&q=60", "short_desc": "Clear video calls.", "specs": "1080p, built-in mic"}, {"id": "acc-109", "name": "Bluetooth Speaker Mini", "category": "Accessories", "price_xaf": 14000, "image": "https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2?auto=format&fit=crop&w=800&q=60", "short_desc": "Portable music.", "specs": "BT 5.0, 8h battery"}, {"id": "net-205", "name": "Wi‑Fi Range Extender N300", "category": "Networking", "price_xaf": 17000, "image": "https://images.unsplash.com/photo-1580910051074-d67b55d43c34?auto=format&fit=crop&w=800&q=60", "short_desc": "Boost weak signals.", "specs": "300 Mbps, wall plug"}];
+  </script>
+
+  <!-- Authentication check (updated to allow both user and admin) -->
+  <script src="assets/js/auth.js"></script>
+  <script>
+    (function() {
+        if (!protectPage(['user', 'admin'])) {
+            return;
+        }
+    })();
+  </script>
+
+  <!-- Your existing scripts (ensure they set alt attributes for product images) -->
+  <script src="assets/js/script.js"></script>
+  <script src="assets/js/chatbot.js"></script>  
+
+  <!-- 
+    IMPORTANT: For full SEO, please update script.js to set descriptive alt text 
+    for product images when generating product cards and the modal image.
+    Example: 
+      - In the product card loop, set img.alt = product.name
+      - In modal, set modalImage.alt = product.name
+  -->
+
+  <script>
+  // Visitor counter – increments once per browser session
+  (function() {
+    if (!sessionStorage.getItem('ttset_visited')) {
+      let visitors = parseInt(localStorage.getItem('ttset_visitors')) || 0;
+      localStorage.setItem('ttset_visitors', visitors + 1);
+      sessionStorage.setItem('ttset_visited', 'true');
+    }
+  })();
+  </script>
+
+<script>
+  (function() {
+    document.addEventListener('DOMContentLoaded', function() {
+      const checkoutForm = document.getElementById('checkoutForm');
+      const submitBtn = document.getElementById('checkoutSubmitBtn'); // new ID
+      if (!checkoutForm || !submitBtn) return;
+
+      submitBtn.addEventListener('click', function(e) {
+        e.preventDefault(); // prevent form submit
+
+        // Get form values
+        const name = document.getElementById('custName').value.trim();
+        const phone = document.getElementById('custPhone').value.trim();
+        const address = document.getElementById('custAddress').value.trim();
+        const notes = document.getElementById('custNotes').value.trim();
+
+        if (!name || !phone || !address) {
+          alert('Please fill in all required fields.');
+          return;
+        }
+
+        // Get cart from CartAPI (must be globally available)
+        let cart = [];
+        if (typeof CartAPI !== 'undefined' && CartAPI.getItems) {
+          cart = CartAPI.getItems();
+        } else {
+          // Fallback: try localStorage
+          const storedCart = localStorage.getItem('ttset_cart');
+          cart = storedCart ? JSON.parse(storedCart) : [];
+        }
+
+        if (cart.length === 0) {
+          alert('Your cart is empty.');
+          return;
+        }
+
+        // Calculate total using CartAPI if possible
+        const total = (typeof CartAPI !== 'undefined' && CartAPI.subtotal) 
+          ? CartAPI.subtotal() 
+          : cart.reduce((sum, item) => sum + (item.price * (item.quantity || 1)), 0);
+
+        // Build order object
+        const order = {
+          id: 'ORD' + Date.now(),
+          customer: name,
+          phone: phone,
+          address: address,
+          notes: notes,
+          items: cart,
+          total: total,
+          date: new Date().toISOString(),
+          status: 'Pending'
+        };
+
+        // Save to localStorage for dashboard
+        const orders = JSON.parse(localStorage.getItem('ttset_orders')) || [];
+        orders.push(order);
+        localStorage.setItem('ttset_orders', JSON.stringify(orders));
+
+        // Save as lead
+        const leads = JSON.parse(localStorage.getItem('ttset_leads')) || [];
+        leads.push({
+          id: Date.now(),
+          name: name,
+          phone: phone,
+          email: '',
+          product: cart.length ? cart[0].name : 'General inquiry',
+          date: new Date().toISOString().split('T')[0],
+          status: 'new'
+        });
+        localStorage.setItem('ttset_leads', JSON.stringify(leads));
+
+        // Build WhatsApp message
+        const adminNumber = '237650055282';
+        let message = `*New Order from TTSET GLOBAL*\n\n`;
+        message += `*Name:* ${name}\n`;
+        message += `*Phone:* ${phone}\n`;
+        message += `*Address:* ${address}\n`;
+        if (notes) message += `*Notes:* ${notes}\n\n`;
+        message += `*Order Items:*\n`;
+        cart.forEach((item, idx) => {
+          const qty = item.quantity || 1;
+          const price = item.price || item.price_xaf;
+          message += `${idx+1}. ${item.name} – ${qty} x ${price} XAF\n`;
+        });
+        message += `\n*Total:* ${total} XAF`;
+
+        // Encode and open WhatsApp
+        window.open(`https://wa.me/${adminNumber}?text=${encodeURIComponent(message)}`, '_blank');
+
+        // Close modal and clear cart if needed
+        const modalEl = document.getElementById('checkoutModal');
+        const modal = bootstrap.Modal.getInstance(modalEl);
+        if (modal) modal.hide();
+
+        // Optionally clear cart
+        if (typeof CartAPI !== 'undefined' && CartAPI.clear) CartAPI.clear();
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,218 @@
+[
+  {
+    "id": "lap-001",
+    "name": "HP 15s Core i5 (8GB/512GB SSD)",
+    "category": "Laptops",
+    "price_xaf": 385000,
+    "image": "https://ng.jumia.is/unsafe/fit-in/680x680/filters:fill(white)/product/98/5187012/1.jpg?8422",
+    "short_desc": "Goood and Bright color for better usage",
+    "specs": "15.6” FHD, Intel Core i5, 8GB RAM, 512GB SSD, Windows 11"
+  },
+  {
+    "id": "lap-002",
+    "name": "Lenovo IdeaPad 3 Ryzen 5",
+    "category": "Laptops",
+    "price_xaf": 420000,
+    "image": "https://ng.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/04/9258183/1.jpg?3736",
+    "short_desc": "Ryzen power for work & study.",
+    "specs": "15.6” FHD, Ryzen 5, 8GB RAM, 512GB SSD, Win 11"
+  },
+  {
+    "id": "lap-003",
+    "name": "Dell Latitude 5400 (Refurb)",
+    "category": "Laptops",
+    "price_xaf": 295000,
+    "image": "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/97/1797563/3.jpg?5786",
+    "short_desc": "Business-grade reliability.",
+    "specs": "14” FHD, Core i5, 8GB RAM, 256GB SSD, Win 10 Pro"
+  },
+  {
+    "id": "lap-004",
+    "name": "ASUS VivoBook 14 i3 (4GB/256GB)",
+    "category": "Laptops",
+    "price_xaf": 255000,
+    "image": "https://ng.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/05/6763773/1.jpg?4741",
+    "short_desc": "Compact & affordable.",
+    "specs": "14” FHD, Core i3, 4GB RAM, 256GB SSD"
+  },
+  {
+    "id": "acc-101",
+    "name": "Logitech Wireless Mouse M185",
+    "category": "Accessories",
+    "price_xaf": 9500,
+    "image": "https://ng.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/66/9343904/1.jpg?5845",
+    "short_desc": "Reliable 2.4GHz wireless.",
+    "specs": "Optical sensor, USB nano receiver, AA battery"
+  },
+  {
+    "id": "acc-102",
+    "name": "HP USB Keyboard",
+    "category": "Accessories",
+    "price_xaf": 8500,
+    "image": "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/13/1986053/1.jpg?3979",
+    "short_desc": "Full-size wired keyboard.",
+    "specs": "USB-A, QWERTY, spill-resistant"
+  },
+  {
+    "id": "acc-103",
+    "name": "32GB Flash Drive USB 3.0",
+    "category": "Accessories",
+    "price_xaf": 6000,
+    "image": "https://ng.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/40/8058302/1.jpg?8554",
+    "short_desc": "Fast file transfers.",
+    "specs": "USB 3.0, 32GB, keyring loop"
+  },
+  {
+    "id": "acc-104",
+    "name": "External HDD 1TB",
+    "category": "Accessories",
+    "price_xaf": 52000,
+    "image": "https://ng.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/11/4337814/1.jpg?1264",
+    "short_desc": "Secure backups on the go.",
+    "specs": "USB 3.0, 2.5”, 1TB capacity"
+  },
+  {
+    "id": "acc-105",
+    "name": "Laptop Cooling Pad_Notepad and Laptop stand",
+    "category": "Accessories",
+    "price_xaf": 12000,
+    "image": "https://ng.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/37/5827814/1.jpg?9468",
+    "short_desc": "Keep temps low.",
+    "specs": "Dual fans, adjustable angle"
+  },
+  {
+    "id": "net-201",
+    "name": "TP-Link Wi-Fi Router (AC1200)",
+    "category": "Networking",
+    "price_xaf": 32000,
+    "image": "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/31/0717514/1.jpg?7230",
+    "short_desc": "Dual-band fast Wi‑Fi.",
+    "specs": "AC1200, 4 antennas, WPA3"
+  },
+  {
+    "id": "net-202",
+    "name": "Cat6 Ethernet Cable 10m",
+    "category": "Networking",
+    "price_xaf": 6000,
+    "image": "https://ng.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/79/1991592/1.jpg?0590",
+    "short_desc": "High-speed LAN cable.",
+    "specs": "10 meters, RJ45, Cat6"
+  },
+  {
+    "id": "net-203",
+    "name": "USB Wi-Fi Adapter",
+    "category": "Networking",
+    "price_xaf": 8500,
+    "image": "https://ng.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/53/1315814/1.jpg?6515",
+    "short_desc": "Add Wi‑Fi to any PC.",
+    "specs": "Dual-band, USB 3.0"
+  },
+  {
+    "id": "net-204",
+    "name": "MiFi 4G LTE Mobile Router",
+    "category": "Networking",
+    "price_xaf": 35000,
+    "image": "https://ng.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/80/4156214/1.jpg?8285",
+    "short_desc": "Portable internet on the go.",
+    "specs": "4G LTE, up to 10 devices"
+  },
+  {
+    "id": "prt-301",
+    "name": "HP DeskJet 2710 All-in-One",
+    "category": "Printers",
+    "price_xaf": 48000,
+    "image": "https://ng.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/69/799967/1.jpg?3632",
+    "short_desc": "Print, scan, copy.",
+    "specs": "USB/Wi‑Fi, color inkjet"
+  },
+  {
+    "id": "prt-302",
+    "name": "Canon i-SENSYS LBP223dw",
+    "category": "Printers",
+    "price_xaf": 175000,
+    "image": "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=800&q=60",
+    "short_desc": "Fast mono laser.",
+    "specs": "Duplex, Wi‑Fi, 33 ppm"
+  },
+  {
+    "id": "prt-303",
+    "name": "Epson L3150 EcoTank",
+    "category": "Printers",
+    "price_xaf": 165000,
+    "image": "https://ng.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/45/1966314/1.jpg?9401",
+    "short_desc": "Low-cost printing.",
+    "specs": "Ink tank, Wi‑Fi, A4"
+  },
+  {
+    "id": "off-401",
+    "name": "A4 Paper (500 sheets)",
+    "category": "Office",
+    "price_xaf": 4500,
+    "image": "https://ng.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/96/1946814/1.jpg?4818",
+    "short_desc": "Bright white sheets.",
+    "specs": "80gsm, 500 sheets"
+  },
+  {
+    "id": "off-402",
+    "name": "Stapler + Pins Set",
+    "category": "Office",
+    "price_xaf": 3500,
+    "image": "https://images.unsplash.com/photo-1504805572947-34fad45aed93?auto=format&fit=crop&w=800&q=60",
+    "short_desc": "Office essential.",
+    "specs": "Stapler with 1000 pins"
+  },
+  {
+    "id": "off-403",
+    "name": "Surge Protector 6-Way",
+    "category": "Office",
+    "price_xaf": 12000,
+    "image": "https://ng.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/59/8986302/1.jpg?2836",
+    "short_desc": "Protect electronics.",
+    "specs": "6 sockets, 2 USB ports"
+  },
+  {
+    "id": "off-404",
+    "name": "Office Chair Ergonomic",
+    "category": "Office",
+    "price_xaf": 90000,
+    "image": "https://ng.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/20/9635103/1.jpg?8076",
+    "short_desc": "Lumbar support, comfy.",
+    "specs": "Adjustable height, mesh back"
+  },
+  {
+    "id": "acc-107",
+    "name": "USB-C to HDMI Adapter",
+    "category": "Accessories",
+    "price_xaf": 9000,
+    "image": "https://ng.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/23/3757604/1.jpg?9985",
+    "short_desc": "Connect laptops to TVs.",
+    "specs": "4K output, plug & play"
+  },
+  {
+    "id": "acc-108",
+    "name": "Webcam 1080p",
+    "category": "Accessories",
+    "price_xaf": 18000,
+    "image": "https://ng.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/17/0766814/1.jpg?8468",
+    "short_desc": "Clear video calls.",
+    "specs": "1080p, built-in mic"
+  },
+  {
+    "id": "acc-109",
+    "name": "Bluetooth Speaker Mini",
+    "category": "Accessories",
+    "price_xaf": 14000,
+    "image": "https://ng.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/58/235151/1.jpg?5516",
+    "short_desc": "Portable music.",
+    "specs": "BT 5.0, 8h battery"
+  },
+  {
+    "id": "net-205",
+    "name": "Wi‑Fi Range Extender N300",
+    "category": "Networking",
+    "price_xaf": 17000,
+    "image": "https://ng.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/41/3307814/1.jpg?0979",
+    "short_desc": "Boost weak signals.",
+    "specs": "300 Mbps, wall plug"
+  }
+]

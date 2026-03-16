@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>TTSET GLOBAL STORE – Office & Tech Products Cameroon | AI Chatbot</title>
+    <meta name="description" content="TTSET GLOBAL STORE: Your one‑stop shop for laptops, accessories, printers, keyboards, and networking gear in Cameroon. Shop now with our AI‑powered chatbot for instant support.">
+    <meta name="keywords" content="laptops Cameroon, office electronics, tech accessories, printers, keyboards, networking equipment, AI chatbot, online store Cameroon">
+    <meta name="robots" content="index, follow">
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <style>
+        /* Company colors – exactly as requested */
+        :root {
+            --brand-green: #009B77;
+            --brand-orange: #FF7A00;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Full-screen slider */
+        .slider {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            animation: slideShow 20s infinite;
+            z-index: -1;
+        }
+
+        /* Four background images – product images (decorative) */
+        .slide1 { background-image: url('https://ng.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/04/9258183/1.jpg?3736'); }
+        .slide2 { background-image: url('https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/13/1986053/1.jpg?3979'); }
+        .slide3 { background-image: url('https://ng.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/37/5827814/1.jpg?9468'); }
+        .slide4 { background-image: url('https://ng.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/53/1315814/1.jpg?6515'); }
+
+        /* Staggered delays for 4 slides (20s cycle) */
+        .slide1 { animation-delay: 0s; }
+        .slide2 { animation-delay: 5s; }
+        .slide3 { animation-delay: 10s; }
+        .slide4 { animation-delay: 15s; }
+
+        @keyframes slideShow {
+            0% { opacity: 0; transform: scale(1); }
+            5% { opacity: 1; transform: scale(1.05); }   /* fade in + zoom */
+            20% { opacity: 1; transform: scale(1.05); }  /* hold */
+            25% { opacity: 0; transform: scale(1.1); }   /* fade out + zoom out */
+            100% { opacity: 0; }
+        }
+
+        /* Dark overlay with perfect opacity – images stay visible */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.55); /* 55% dark – balance between readability and image visibility */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+            z-index: 1;
+        }
+
+        /* Top bar – logo + brand left, login link right */
+        .top-bar {
+            position: absolute;
+            top: 1.5rem;
+            left: 2rem;
+            right: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 20;
+            color: white;
+        }
+
+        .brand-left {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .brand-left img {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+        }
+
+        .brand-left span {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .login-right a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: 500;
+            padding: 0.5rem 1.2rem;
+            border: 2px solid var(--brand-orange);
+            border-radius: 40px;
+            background-color: transparent;
+            transition: all 0.3s ease;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .login-right a:hover {
+            background-color: var(--brand-orange);
+            color: #000;
+            border-color: var(--brand-orange);
+            transform: scale(1.05);
+        }
+
+        /* Promo text */
+        .promo-text {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.7);
+        }
+
+        .promo-highlight {
+            color: var(--brand-orange);
+        }
+
+        .lead {
+            font-size: 1.5rem;
+            margin-bottom: 2.5rem;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+
+        /* Enter button – using brand green */
+        .btn-enter {
+            background-color: var(--brand-green);
+            border: none;
+            padding: 0.9rem 3rem;
+            font-size: 1.4rem;
+            font-weight: 600;
+            border-radius: 60px;
+            box-shadow: 0 8px 20px rgba(0, 155, 119, 0.4);
+            transition: all 0.3s ease;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-enter:hover {
+            background-color: #007b5e;
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 155, 119, 0.5);
+            color: white;
+        }
+
+        /* Bootstrap's visually-hidden class for SEO headings */
+        .visually-hidden {
+            position: absolute !important;
+            width: 1px !important;
+            height: 1px !important;
+            padding: 0 !important;
+            margin: -1px !important;
+            overflow: hidden !important;
+            clip: rect(0, 0, 0, 0) !important;
+            white-space: nowrap !important;
+            border: 0 !important;
+        }
+
+        /* Responsive tweaks */
+        @media (max-width: 768px) {
+            .brand-left span {
+                font-size: 1.2rem;
+            }
+            .brand-left img {
+                width: 40px;
+                height: 40px;
+            }
+            .login-right a {
+                font-size: 1rem;
+                padding: 0.3rem 1rem;
+            }
+            .promo-text {
+                font-size: 2rem;
+            }
+            .lead {
+                font-size: 1.2rem;
+            }
+            .btn-enter {
+                padding: 0.7rem 2rem;
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .top-bar {
+                left: 1rem;
+                right: 1rem;
+            }
+            .brand-left span {
+                font-size: 1rem;
+            }
+            .promo-text {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top bar with logo + name (left) and login link (right) -->
+    <div class="top-bar">
+        <div class="brand-left">
+            <!-- Improved alt text for logo -->
+            <img src="image/ttsetglobal-logo.png" alt="TTSET GLOBAL Store Logo – Office and Tech Products Cameroon" onerror="this.style.display='none'">
+            <span>TTSET GLOBAL STORE</span>
+        </div>
+        <div class="login-right">
+            <a href="login.html">Login</a>  <!-- Internal link to login page -->
+        </div>
+    </div>
+
+    <!-- Background slider with 4 images (decorative, no alt needed) -->
+    <div class="slider">
+        <div class="slide slide1" role="img" aria-label="Product showcase background"></div>
+        <div class="slide slide2" role="img" aria-label="Product showcase background"></div>
+        <div class="slide slide3" role="img" aria-label="Product showcase background"></div>
+        <div class="slide slide4" role="img" aria-label="Product showcase background"></div>
+    </div>
+
+    <!-- Overlay with main content -->
+    <div class="overlay">
+        <!-- Main heading H1 -->
+        <h1 class="display-3 fw-bold"><b>Welcome to TTSET GLOBAL</b></h1>
+        <!-- Hidden H2 describing product categories for SEO -->
+        <h2 class="visually-hidden">Our Product Categories: Laptops, Accessories, Printers, Keyboards, Networking</h2>
+        <!-- Promo text (kept as is, but now with semantic meaning from hidden H2) -->
+        <p class="promo-text">
+            <span class="promo-highlight">• Laptops</span> • Accessories  <span class="promo-highlight">• Pinters</span> • Office  <span class="promo-highlight">• Keyboards</span> • Networking
+        </p>
+        <p class="lead">Your one‑stop shop for electronics and office gear in Cameroon.</p>
+        <p>We run our shop 24/7 everyday. contact Us on 650055282 to get your affordable products. </p>
+        <p>We wait for you. We are at your service</p>
+        <!-- Call‑to‑action button linking to login (store entry) -->
+        <a href="login.html" class="btn-enter"><i class="bi bi-shop" style="margin-right: 8px;"></i> Enter Store</a>
+    </div>
+
+    <!-- Bootstrap JS (optional) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
